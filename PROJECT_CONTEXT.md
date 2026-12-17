@@ -1,5 +1,5 @@
 # Project Context: Kalib-R8
-**Last Updated:** 2026-12-17 | **Session:** #1
+**Last Updated:** 2026-12-18 | **Session:** #1
 
 ## 🎯 Current Objective
 > Build and tune a first line-following robot: Arduino Nano + HY-S301 8-channel IR array + TB6612FNG motor driver, PID-controlled.
@@ -16,7 +16,7 @@ Arduino Nano → D13 → Finish LED
 ## 📂 Critical File Map
 | Domain | Key Files | Purpose |
 |--------|-----------|---------|
-| Firmware | `code/Kalib-R8.ino` | Main Arduino sketch (PID line follow) |
+| Firmware | `code/Kalib-R8.ino` | Main Arduino sketch (PID line follow, calibrated) |
 | Wiring | `docs/pinout_wiring.txt` | Nano → TB6612FNG → HY-S301 → power |
 | Parts | `docs/components.txt` | BOM / component list |
 | Overview | `README.md` | Build & tuning guide |
@@ -25,13 +25,14 @@ Arduino Nano → D13 → Finish LED
 - **2026-12-17**: TB6612FNG motor driver (user confirmed part marking, was a typo in notes)
 - **2026-12-17**: PID control with weighted sensor averaging `{-3,-2,-1,-0.5,0.5,1,2,3}`
 - **2026-12-17**: Buck converter regulated 5V to Nano + sensors; motors run straight from battery
+- **2026-12-18**: Sensor calibration — minVal=700, maxVal=860 (white ~850, black ~613-800 observed on Serial Monitor)
 
 ## 🔴 Open Blockers (from BLOCKERS.md)
-1. **Sensor calibration values TBD** — `minVal`/`maxVal` in sketch are placeholders; must calibrate for your floor/line — *Owner: me, ETA: first test run*
+None active.
 
 ## 📋 Next 3 Tasks (from TASK_QUEUE.md)
-1. [ ] **T-001** Wire up Nano → TB6612FNG → motors + HY-S301 per pinout
-2. [ ] **T-002** Calibrate IR sensor min/max values and update sketch
+1. [x] **T-001** Wire up Nano → TB6612FNG → motors + HY-S301 per pinout — DONE
+2. [x] **T-002** Calibrate IR sensor min/max values and update sketch — DONE (minVal=700, maxVal=860)
 3. [ ] **T-003** Tune Kp/Kd/baseSpeed for stable line following
 
 ## 🛠 Skills & Tools Active

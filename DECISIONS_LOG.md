@@ -20,3 +20,10 @@
 **Decision:** Buck 5V → Nano + sensors + driver Vcc; battery direct → driver VM (motor power)
 **Rationale:** Motors draw too much current for Nano 5V rail; keeps logic clean
 **Revisit:** If brownouts occur under motor load
+
+## 2026-12-18 | Sensor calibration values
+**Context:** Need to set minVal[]/maxVal[] for the HY-S301 8-channel IR array mapping.
+**Options:** Use placeholder values from template, measure per-sensor, use uniform values
+**Decision:** Uniform calibration — minVal=700, maxVal=860 for all 8 sensors
+**Rationale:** Serial Monitor showed white surface ~840-860, black line dips to ~613-800. Uniform values provide good margin across all sensors for first test run.
+**Revisit:** Per-sensor calibration if line detection is inconsistent on specific sensors

@@ -1,6 +1,8 @@
 // ============================================================================
 // Kalib-R8 — Arduino Nano Line Follower Robot
-// 8-channel IR sensor array + TB6612FNG motor driver + PID control
+// 8-channel IR sensor array (HY-S301) + TB6612FNG motor driver + PID control
+// Calibrated from Serial Monitor readings:
+//   White surface: ~840-860  |  Black line: ~613-800
 // ============================================================================
 
 // ================= MOTOR DRIVER (TB6612FNG) =================
@@ -22,9 +24,9 @@
 #define FINISH_LED 13
 
 // ================= CALIBRATION =================
-// Raw min/max per sensor (calibrate these for your floor/line!)
-int minVal[8] = {324, 318, 293, 291, 287, 244, 357, 325};
-int maxVal[8] = {956, 953, 939, 934, 929, 943, 952, 956};
+// Calibrated from Serial Monitor: white ~850, black ~700
+int minVal[8] = {700, 700, 700, 700, 700, 700, 700, 700};
+int maxVal[8] = {860, 860, 860, 860, 860, 860, 860, 860};
 int sensor[8];
 
 // Sensor weights — estimate line position relative to robot center
