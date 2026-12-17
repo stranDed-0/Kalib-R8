@@ -13,6 +13,13 @@
 #define PWMB 11
 #define STBY 8
 
+// Motor direction commands (must be defined before use)
+#define STOP     0
+#define FORWARD  1
+#define BACKWARD 2
+#define TURN_LEFT  3
+#define TURN_RIGHT 4
+
 void setup() {
   Serial.begin(9600);
 
@@ -61,13 +68,6 @@ void loop() {
   setMotors(STOP, 0);
   delay(3000);
 }
-
-// Motor direction commands
-#define STOP     0
-#define FORWARD  1
-#define BACKWARD 2
-#define TURN_LEFT  3
-#define TURN_RIGHT 4
 
 void setMotors(int command, int speed) {
   speed = constrain(speed, 0, 255);
