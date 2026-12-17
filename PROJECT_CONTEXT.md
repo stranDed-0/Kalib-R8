@@ -36,4 +36,4 @@ Arduino Nano → D13 → Finish LED
 
 ## 🛠 Skills & Tools Active
 - Arduino IDE → flash sketch to Nano
-- Browser → GitHub repo creation (manual step, see below)
+- GitHub → https://github.com/stranDed-0/Kalib-R8 (branch: master)
