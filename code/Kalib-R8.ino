@@ -18,7 +18,7 @@
 #define IR_ENABLE 4
 
 #define LINE_THRESHOLD   500
-#define WHITE_THRESHOLD  800
+#define WHITE_THRESHOLD  900
 
 // ================= FINISH LED =================
 #define FINISH_LED 13
@@ -36,7 +36,7 @@ float weight[8] = {-3, -2, -1, -0.5, 0.5, 1, 2, 3};
 // Start with Kp only, add Kd to dampen oscillation on curves
 float Kp = 25;
 float Kd = 12;
-int baseSpeed = 120;      // 0-255, cruising motor speed
+int baseSpeed = 160;      // 0-255, cruising motor speed
 float lastError = 0;
 
 // ================= STATES =================
@@ -83,6 +83,16 @@ void setup() {
 void loop() {
 
   readSensors();
+
+  // DEBUG — print state and sensor values
+  Serial.print("State: ");
+  Serial.print(robotState);
+  Serial.print(" | Sensors: ");
+  for (int i = 0; i < 8; i++) {
+    Serial.print(sensor[i]);
+    Serial.print(" ");
+  }
+  Serial.println();
 
   // ---- White finish box (top priority) ----
   if (robotState == FOLLOW_LINE) {
@@ -235,6 +245,12 @@ void followLinePID() {
 
   leftSpeed  = constrain(leftSpeed,  0, 255);
   rightSpeed = constrain(rightSpeed, 0, 255);
+
+  // DEBUG — print motor speeds
+  Serial.print("L: ");
+  Serial.print(leftSpeed);
+  Serial.print(" R: ");
+  Serial.println(rightSpeed);
 
   digitalWrite(AIN1, LOW);
   digitalWrite(AIN2, HIGH);
