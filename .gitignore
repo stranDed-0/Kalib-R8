@@ -1,0 +1,9 @@
+*.hex
+*.eep
+build/
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

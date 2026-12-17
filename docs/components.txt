@@ -1,0 +1,13 @@
+KALIB-R8 — COMPONENT LIST
+
+1. Arduino Nano          — Main microcontroller
+2. HY-S301 8-channel IR sensor array — Line detection
+3. TB6612FNG motor driver — Dual H-bridge for two DC motors
+4. N20 DC gear motors     — Drive motors
+5. Wheels (N20 compatible)
+6. Li-Po / Li-ion battery — 7.4V (2S)
+7. DC-DC Buck converter   — Regulates battery voltage to 5V
+8. Power switch
+9. Jumper wires
+10. LEDs + resistors      — Status / finish indicator
+11. Header pins

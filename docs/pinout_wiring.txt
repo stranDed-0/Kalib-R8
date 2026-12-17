@@ -1,0 +1,45 @@
+KALIB-R8 — PIN CONNECTIONS
+
+Arduino Nano  ->  Motor Driver (TB6612FNG)
+------------------------------------------
+D7  -> AIN1
+D6  -> AIN2
+D5  -> PWMA
+
+D9  -> BIN1
+D10 -> BIN2
+D11 -> PWMB
+
+D8  -> STBY  (motor driver enable)
+
+------------------------------------------
+Arduino Nano  ->  Sensor Array (HY-S301, 8-channel IR)
+------------------------------------------------------
+A0  -> Sensor 1
+A1  -> Sensor 2
+A2  -> Sensor 3
+A3  -> Sensor 4
+A4  -> Sensor 5
+A5  -> Sensor 6
+A6  -> Sensor 7
+A7  -> Sensor 8
+
+D4  -> IR Sensor Enable
+
+------------------------------------------
+Arduino Nano  ->  Finish LED
+------------------------------------------------------
+D13 -> LED Anode
+GND -> LED Cathode (through current-limiting resistor)
+
+------------------------------------------
+POWER CONNECTIONS
+------------------------------------------------------
+Battery   ->  Buck Converter (DC-DC)
+Buck 5V   ->  Arduino Nano 5V  +  Motor Driver Vcc
+Buck 5V   ->  IR Sensor Array Vcc
+Battery   ->  Motor Driver VM  (motor power)
+GND       ->  All grounds connected together
+
+NOTE: Do NOT power the motors from the Nano 5V rail. Run motors straight
+from the battery through the TB6612FNG.
